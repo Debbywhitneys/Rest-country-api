@@ -1,0 +1,247 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+        }
+
+         /* Dark Mode Styles */
+        body.dark-mode {
+            background: #202c37;
+            color: #ffffff;
+        }
+
+        body.dark-mode .header {
+            background: #2b3945;
+            color: #ffffff;
+        }
+
+        body.dark-mode .search-box,
+        body.dark-mode .filter-btn,
+        body.dark-mode .filter-options {
+            background: #2b3945;
+            color: #ffffff;
+        }
+
+        body.dark-mode .search-box input {
+            background: #2b3945;
+            color: #ffffff;
+        }
+
+        body.dark-mode .search-box input::placeholder {
+            color: #ffffff;
+            opacity: 0.7;
+        }
+
+        body.dark-mode .country-card {
+            background: #2b3945;
+            color: #ffffff;
+        }
+
+        body.dark-mode .filter-option:hover {
+            background: #202c37;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 24px 80px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .dark-mode-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+
+        .dark-mode-toggle:hover {
+            opacity: 0.7;
+        }
+
+        /* Main Container */
+        .container {
+            padding: 48px 80px;
+        }
+
+        /* Search and Filter Section */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 48px;
+        }
+
+        .search-box {
+            background: white;
+            padding: 18px 32px;
+            border-radius: 5px;
+            box-shadow: 0 2px 9px rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            width: 480px;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        .filter-dropdown {
+            position: relative;
+        }
+
+        .filter-btn {
+            background: white;
+            padding: 18px 24px;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 2px 9px rgba(0,0,0,0.06);
+            cursor: pointer;
+            font-size: 14px;
+            min-width: 200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filter-options {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            background: white;
+            width: 100%;
+            border-radius: 5px;
+            box-shadow: 0 2px 9px rgba(0,0,0,0.06);
+            padding: 16px 0;
+            display: none;
+        }
+
+        .filter-options.active {
+            display: block;
+        }
+
+        .filter-option {
+            padding: 8px 24px;
+            cursor: pointer;
+        }
+
+        .filter-option:hover {
+            background: #fafafa;
+        }
+
+        /* Countries Grid */
+        .countries-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 75px;
+        }
+
+        /* Country Card */
+        .country-card {
+            background: white;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 0 7px 2px rgba(0,0,0,0.03);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .country-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .flag-container {
+            width: 100%;
+            height: 160px;
+            overflow: hidden;
+        }
+
+        .flag-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .country-details {
+            padding: 24px 24px 46px 24px;
+        }
+
+        .country-name {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .country-info {
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .country-info span {
+            font-weight: 600;
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 100px 0;
+            font-size: 24px;
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .countries-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .countries-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 24px 16px;
+            }
+
+            .container {
+                padding: 24px 16px;
+            }
+
+            .controls {
+                flex-direction: column;
+                gap: 40px;
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .countries-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }

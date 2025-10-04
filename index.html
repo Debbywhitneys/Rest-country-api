@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where in the world?</title>
+
+    <link rel="icon" href="design/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZmCULaMxtu1+rA4IB+BZhA3FfRTh3VxwRheevXK1JcFa0bXgLmOe3aPMX7i0H8yTg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;600;800&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    
+    <!-- Header -->
+     <header class="header">
+        <h1>Where in the world?</h1>
+        <div id="dark-mode-toggle">
+            <span>🌙</span>
+            <span>Dark Mode</span>
+        </div>
+    </header>
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Search and Filter Controls -->
+        <div class="controls">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search for a country...">
+            </div>
+
+            <div class="filter-dropdown">
+  <button class="filter-btn" id="filterBtn">
+    Filter by Region
+    <img src="design/icon-arrow-down.svg" alt="">
+  </button>
+  <ul class="filter-options" id="filterOptions">
+    <li class="filter-option" data-region="all">All</li>
+    <li class="filter-option" data-region="Africa">Africa</li>
+    <li class="filter-option" data-region="America">America</li>
+    <li class="filter-option" data-region="Asia">Asia</li>
+    <li class="filter-option" data-region="Europe">Europe</li>
+    <li class="filter-option" data-region="Oceania">Oceania</li>
+  </ul>
+</div>
+        </div>
+
+        <!-- Countries Grid -->
+        <div class="countries-grid" id="countriesGrid">
+            <div class="loading">Loading countries...</div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
